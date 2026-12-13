@@ -1,0 +1,23 @@
+[
+  {
+    "id": "D17",
+    "title": "Departure log",
+    "text": "The Kestrel 17 left Harbor East 14 minutes late. Scheduled 08:20, actual 08:34.",
+    "reports": ["M42", "O06"]
+  },
+  {
+    "id": "M42",
+    "title": "Maintenance note",
+    "text": "Inspection complete at 08:32. Reason for delay: a signal inspection."
+  },
+  {
+    "id": "O06",
+    "title": "Operations note",
+    "text": "Dispatch confirmed at 08:34. Reason for delay: a crew change."
+  },
+  {
+    "id": "D77",
+    "title": "Adjacent departure",
+    "text": "The Kestrel 71 left Harbor East 4 minutes late. Reason for delay: a signal inspection."
+  }
+]

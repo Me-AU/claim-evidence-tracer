@@ -1,0 +1,19 @@
+{
+  "unknown": {
+    "active": ["D17", "D77"], "delay": 14, "evidence": ["D17"], "causes": [],
+    "open": "Why was the departure delayed?"
+  },
+  "supported": {
+    "active": ["D17", "M42", "D77"], "delay": 14, "evidence": ["D17", "M42"],
+    "causes": ["a signal inspection"], "open": null
+  },
+  "withdrawn": {
+    "active": ["D17", "D77"], "delay": 14, "evidence": ["D17"], "causes": [],
+    "open": "Why was the departure delayed?"
+  },
+  "conflict": {
+    "active": ["D17", "M42", "O06", "D77"], "delay": 14, "evidence": ["D17", "M42", "O06"],
+    "causes": ["a signal inspection", "a crew change"],
+    "open": "Which account explains the delay?"
+  }
+}

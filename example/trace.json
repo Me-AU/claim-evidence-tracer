@@ -1,0 +1,55 @@
+{
+  "query": "Kestrel 17",
+  "active": [
+    "D17",
+    "D77",
+    "M42",
+    "O06"
+  ],
+  "hits": [
+    "D17"
+  ],
+  "linked_reports": [
+    "M42",
+    "O06"
+  ],
+  "state": "conflict",
+  "open": "Which account explains the delay?",
+  "delay_minutes": 14,
+  "cause": null,
+  "departure": {
+    "value": "14",
+    "source": "D17",
+    "via": null,
+    "span": [
+      0,
+      48
+    ],
+    "quote": "The Kestrel 17 left Harbor East 14 minutes late.",
+    "sha256": "3cb90be5e259cd67ac4518627b65d785cf9d875c55e29a21cded56c676a9a7f2"
+  },
+  "reports": [
+    {
+      "value": "a signal inspection",
+      "source": "M42",
+      "via": "D17",
+      "span": [
+        30,
+        68
+      ],
+      "quote": "Reason for delay: a signal inspection.",
+      "sha256": "97e1ac47dea255a1ffe985b5a9249e7777ce020491cc3a31faa83051d0d79a63"
+    },
+    {
+      "value": "a crew change",
+      "source": "O06",
+      "via": "D17",
+      "span": [
+        29,
+        61
+      ],
+      "quote": "Reason for delay: a crew change.",
+      "sha256": "5b26bd938b0cd300559dc3de97b805795bc840ff4a9dc35ddcddd2150033c2b4"
+    }
+  ]
+}
