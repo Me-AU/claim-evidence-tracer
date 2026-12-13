@@ -1,5 +1,7 @@
 # Claim Evidence Tracer
 
+I co-designed and built an AI system with my team, from planning a search across connected records to reviewing each claim in the answer. I built this separate, deterministic viewer to show what should happen when a source disappears.
+
 **The Kestrel 17 left 14 minutes late. Was a signal inspection responsible?**
 
 The maintenance note says yes. The operations desk reports a crew change. Remove the first note and the answer changes. Remove both and the timing still stands, even though another train’s record contains the exact same explanation.
@@ -45,6 +47,6 @@ In [the fixture](example/records.json), replace the reason in M42 with `Reason f
 
 ## Scope and credit
 
-I worked on retrieval traces, missing citations and statement-level review in a collaborative evidence system. This self-contained teaching example uses a new implementation, explicit relationships and a fixed question. It handles a small sentence grammar. It does not establish whether a report is true or measure the accuracy of a deployed system. The digest detects text changes when compared to trusted input. It does not authenticate the author of a report.
+In the original system, I connected retrieval traces to statement-level review so we could flag missing citations. This self-contained teaching example uses a new implementation, explicit relationships and a fixed question. It handles a small sentence grammar. It does not establish whether a report is true or measure the accuracy of a deployed system. The digest detects text changes when compared to trusted input. It does not authenticate the author of a report.
 
 [Project context](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md) · [Syed Ahsan Ullah Tanweer](https://github.com/Me-AU)
