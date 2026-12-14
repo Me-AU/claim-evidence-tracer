@@ -1,0 +1,49 @@
+case,active,previous,method,expected_departure,expected_minutes,expected_reports,expected_state,expected_cause,observed_departure,observed_minutes,observed_reports,observed_state,observed_cause,exact,errors
+subsets,,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,D17,,all active,D17,14,,unknown,,D17,14,,unknown,,1,
+subsets,D17,,linked,D17,14,,unknown,,D17,14,,unknown,,1,
+subsets,M42,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,M42,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,O06,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,O06,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,D77,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,D77,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,D17 M42,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+subsets,D17 M42,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+subsets,D17 O06,,all active,D17,14,O06: a crew change,supported,a crew change,D17,14,O06: a crew change,supported,a crew change,1,
+subsets,D17 O06,,linked,D17,14,O06: a crew change,supported,a crew change,D17,14,O06: a crew change,supported,a crew change,1,
+subsets,D17 D77,,all active,D17,14,,unknown,,D17,14,D77: a signal inspection,supported,a signal inspection,0,irrelevant evidence | unsupported conclusion | wrong state
+subsets,D17 D77,,linked,D17,14,,unknown,,D17,14,,unknown,,1,
+subsets,M42 O06,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,M42 O06,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,M42 D77,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,M42 D77,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,O06 D77,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,O06 D77,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,D17 M42 O06,,all active,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,M42: a signal inspection | O06: a crew change,conflict,,1,
+subsets,D17 M42 O06,,linked,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,M42: a signal inspection | O06: a crew change,conflict,,1,
+subsets,D17 M42 D77,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,D77: a signal inspection | M42: a signal inspection,supported,a signal inspection,0,irrelevant evidence
+subsets,D17 M42 D77,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+subsets,D17 O06 D77,,all active,D17,14,O06: a crew change,supported,a crew change,D17,14,D77: a signal inspection | O06: a crew change,conflict,,0,irrelevant evidence | wrong state | missing conclusion
+subsets,D17 O06 D77,,linked,D17,14,O06: a crew change,supported,a crew change,D17,14,O06: a crew change,supported,a crew change,1,
+subsets,M42 O06 D77,,all active,,,,unavailable,,,,,unavailable,,1,
+subsets,M42 O06 D77,,linked,,,,unavailable,,,,,unavailable,,1,
+subsets,D17 M42 O06 D77,,all active,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,D77: a signal inspection | M42: a signal inspection | O06: a crew change,conflict,,0,irrelevant evidence
+subsets,D17 M42 O06 D77,,linked,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,M42: a signal inspection | O06: a crew change,conflict,,1,
+reworded log,D17 M42,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,,,,unavailable,,0,delay lost or incorrect | missed evidence | wrong state | missing conclusion
+reworded log,D17 M42,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,,,,unavailable,,0,delay lost or incorrect | missed evidence | wrong state | missing conclusion
+reworded cause,D17 M42,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,,unknown,,0,missed evidence | wrong state | missing conclusion
+reworded cause,D17 M42,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,,unknown,,0,missed evidence | wrong state | missing conclusion
+hidden conflict,D17 M42 O06,,all active,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,M42: a signal inspection,supported,a signal inspection,0,missed evidence | unsupported conclusion | wrong state
+hidden conflict,D17 M42 O06,,linked,D17,14,M42: a signal inspection | O06: a crew change,conflict,,D17,14,M42: a signal inspection,supported,a signal inspection,0,missed evidence | unsupported conclusion | wrong state
+missing link,D17 M42,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+missing link,D17 M42,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,,unknown,,0,missed evidence | wrong state | missing conclusion
+incorrect link,D17 D77,,all active,D17,14,,unknown,,D17,14,D77: a signal inspection,supported,a signal inspection,0,irrelevant evidence | unsupported conclusion | wrong state
+incorrect link,D17 D77,,linked,D17,14,,unknown,,D17,14,D77: a signal inspection,supported,a signal inspection,0,irrelevant evidence | unsupported conclusion | wrong state
+agreement,D17 M42 O06,,all active,D17,14,M42: a signal inspection | O06: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection | O06: a signal inspection,supported,a signal inspection,1,
+agreement,D17 M42 O06,,linked,D17,14,M42: a signal inspection | O06: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection | O06: a signal inspection,supported,a signal inspection,1,
+duplicate link,D17 M42,,all active,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+duplicate link,D17 M42,,linked,D17,14,M42: a signal inspection,supported,a signal inspection,D17,14,M42: a signal inspection,supported,a signal inspection,1,
+withdrawal,D17 D77,supported,all active,D17,14,,withdrawn,,D17,14,D77: a signal inspection,supported,a signal inspection,0,irrelevant evidence | unsupported conclusion | wrong state
+withdrawal,D17 D77,supported,linked,D17,14,,withdrawn,,D17,14,,withdrawn,,1,

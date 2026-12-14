@@ -1,10 +1,12 @@
 # Claim Evidence Tracer
 
-On our investigative AI platform, an answer can draw on a database, links between records and the text of a report. I built this standalone viewer so you can check the evidence behind each claim and see how an answer changes when a source disappears.
+A reviewer on our investigative AI platform sometimes introduced a new claim while correcting another one. I restricted the review step to claims already in the draft. That left a second decision. If one explanation loses its source, how much of the original answer should the investigator keep?
+
+I built this independent Python viewer to make that decision inspectable. Follow a claim to the exact sentence behind it, withdraw a report and export the revised answer.
 
 **Kestrel 17 left 14 minutes late. Was a signal inspection responsible?** In this fictional investigation, maintenance says yes. The operations desk reports a crew change. The departure log lists a scheduled departure of 08:20 and an actual departure of 08:34.
 
-The time is clear. The cause is disputed. You can inspect each passage, withdraw a source and export the claims that still have support.
+[**See the evaluation**](evaluation/README.md) · Following the departure’s links recovered the right claims and citations in all 16 subsets of the four records. Reading every available report matched 12. Both methods missed a dispute when I rephrased just one sentence.
 
 **[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html) · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
 
@@ -18,9 +20,11 @@ The time is clear. The cause is disputed. You can inspect each passage, withdraw
 
 I co-designed the platform’s search planner and connected structured queries, graph traversal and text search. In a case like this, a query can establish the departure time, a graph link identifies which reports belong to the event, and a text search finds what each report says. Searching for “signal inspection” alone also turns up Kestrel **71**.
 
-I built the citation and review logic. During review, a correction could introduce a new assertion of its own. I restricted the reviewer to claims in the draft and changed how a failed citation affected the answer. The system could then withhold an unsupported explanation while keeping the verified time.
+I built the platform’s citation and review logic so an investigator could retain a verified time even when the explanation failed review. In this viewer the departure log establishes the time independently. Two conflicting reports appear side by side, each attributed to its source.
 
 In one local run, the team system passed **38 response composition tests** using simulated reviewer decisions. This separate offline viewer uses one fixed question, four fictional records and **10 tests** of its own. You can check why each answer changes without running an AI model.
+
+The [24-case comparison](evaluation/README.md) runs this public tracer with and without the report-link filter. On eight deliberately difficult variations each method matched only three expected answers. The [row-by-row results](evaluation/results.csv) show where missing links and unfamiliar wording led to a wrong conclusion.
 
 ## Try it
 
