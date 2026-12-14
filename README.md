@@ -1,8 +1,12 @@
 # Claim Evidence Tracer
 
-I worked with my team on an AI platform that answers questions across case records. I helped decide when to use structured queries, graph connections or text retrieval, then built the traces and claim review that let us follow an answer back to its sources.
+An investigator asks why an event happened. The records agree on the time and disagree on the cause. A useful answer should preserve that distinction all the way back to the source passages.
 
-A problem kept coming up in review. If one sentence loses its source, how much of the answer should we keep? I built this offline viewer to make that decision visible. [Read the original system design and test results](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer).
+On our AI investigation platform, I worked from search planning through final answer review. I built the retrieval traces and changed the reviewer so it could keep a verified time while flagging a disputed cause. This Python viewer recreates that decision with a small, deterministic example.
+
+**[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
+
+[![Python tests](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml)
 
 **The Kestrel 17 left 14 minutes late. Was a signal inspection responsible?**
 
