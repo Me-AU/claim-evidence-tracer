@@ -1,22 +1,26 @@
 # Claim Evidence Tracer
 
-I built a viewer that lets an investigator trace each statement in an answer to the exact words behind it. Remove a source and you can see which claims still hold.
+On our investigative AI platform, an answer can draw on a database, links between records and the text of a report. I built this standalone viewer so you can check the evidence behind each claim and see how an answer changes when a source disappears.
 
-On our investigation platform, I co-designed the search planner, connected database queries, graph traversal and text search, and built the citation and review logic. This standalone Python example recreates the review step with four fictional records and a fixed question.
+**Kestrel 17 left 14 minutes late. Was a signal inspection responsible?** In this fictional investigation, maintenance says yes. The operations desk reports a crew change. The departure log lists a scheduled departure of 08:20 and an actual departure of 08:34.
 
-**[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
+The time is clear. The cause is disputed. You can inspect each passage, withdraw a source and export the claims that still have support.
+
+**[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html) · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
 
 [![Python tests](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml)
-
-**The Kestrel 17 left 14 minutes late. Was a signal inspection responsible?**
-
-The maintenance note says yes. The operations desk reports a crew change. Remove the first note and the answer changes. Remove both and the timing still stands, even though another train’s record contains the exact same explanation.
-
-This offline Python example lets you inspect the sentence behind each claim, change the available evidence and export the result. All records are fictional.
 
 ![Two linked reports disagree about a delayed departure. The timing stays supported, while the reason remains open.](example/conflict.png)
 
 *Conflict view. Select O06 to inspect the highlighted sentence in the operations note. D77 contains matching words about a different departure.*
+
+## Why I review claims separately
+
+I co-designed the platform’s search planner and connected structured queries, graph traversal and text search. In a case like this, a query can establish the departure time, a graph link identifies which reports belong to the event, and a text search finds what each report says. Searching for “signal inspection” alone also turns up Kestrel **71**.
+
+I built the citation and review logic. During review, a correction could introduce a new assertion of its own. I restricted the reviewer to claims in the draft and changed how a failed citation affected the answer. The system could then withhold an unsupported explanation while keeping the verified time.
+
+In one local run, the team system passed **38 response composition tests** using simulated reviewer decisions. This separate offline viewer uses one fixed question, four fictional records and **10 tests** of its own. You can check why each answer changes without running an AI model.
 
 ## Try it
 
