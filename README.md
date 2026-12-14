@@ -1,8 +1,8 @@
 # Claim Evidence Tracer
 
-An investigator asks why an event happened. The records agree on the time and disagree on the cause. A useful answer should preserve that distinction all the way back to the source passages.
+I built a viewer that lets an investigator trace each statement in an answer to the exact words behind it. Remove a source and you can see which claims still hold.
 
-On our AI investigation platform, I worked from search planning through final answer review. I built the retrieval traces and changed the reviewer so it could keep a verified time while flagging a disputed cause. This Python viewer recreates that decision with a small, deterministic example.
+On our investigation platform, I co-designed the search planner, connected database queries, graph traversal and text search, and built the citation and review logic. This standalone Python example recreates the review step with four fictional records and a fixed question.
 
 **[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
 
