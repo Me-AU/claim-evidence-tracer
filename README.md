@@ -1,6 +1,8 @@
 # Claim Evidence Tracer
 
-I co-designed and built an AI system with my team, from planning a search across connected records to reviewing each claim in the answer. I built this separate, deterministic viewer to show what should happen when a source disappears.
+I worked with my team on an AI platform that answers questions across case records. I helped decide when to use structured queries, graph connections or text retrieval, then built the traces and claim review that let us follow an answer back to its sources.
+
+A problem kept coming up in review. If one sentence loses its source, how much of the answer should we keep? I built this offline viewer to make that decision visible. [Read the original system design and test results](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer).
 
 **The Kestrel 17 left 14 minutes late. Was a signal inspection responsible?**
 
@@ -47,6 +49,6 @@ In [the fixture](example/records.json), replace the reason in M42 with `Reason f
 
 ## Scope and credit
 
-In the original system, I connected retrieval traces to statement-level review so we could flag missing citations. This self-contained teaching example uses a new implementation, explicit relationships and a fixed question. It handles a small sentence grammar. It does not establish whether a report is true or measure the accuracy of a deployed system. The digest detects text changes when compared to trusted input. It does not authenticate the author of a report.
+I wrote this independent implementation around a fixed question and explicit relationships. It handles a small sentence grammar. It does not establish whether a report is true or measure the accuracy of a deployed system. The digest detects text changes when compared to trusted input. It does not authenticate the author of a report.
 
 [Project context](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md) · [Syed Ahsan Ullah Tanweer](https://github.com/Me-AU)
