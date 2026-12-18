@@ -1,14 +1,14 @@
 # Claim Evidence Tracer
 
-Two trains left late. Both reports mention a signal inspection. A search can find the right words in the wrong train’s record. How should an investigator check which evidence belongs to the event?
+The departure log shows that Kestrel 17 left 14 minutes late. Two reports disagree about why. An investigator needs to keep the verified delay even if neither explanation holds up.
 
-At GeMorph I built review logic for investigative AI. When the reviewer added claims while editing an answer, I restricted it to assessing existing statements. This independent Python viewer explores a related problem. Withdraw one source, inspect the remaining citations and export the revised answer.
+At GeMorph I built the logic that checks claims in AI answers against case records. When the reviewer added new claims while correcting a draft, I restricted it to assessing the statements already there.
 
-**Kestrel 17 left 14 minutes late. Was a signal inspection responsible?** In this fictional investigation, maintenance says yes. The operations desk reports a crew change. The departure log lists a scheduled departure of 08:20 and an actual departure of 08:34.
-
-[**Compare two retrieval rules**](evaluation/README.md) · Following the departure’s links improved exact matches from 12/16 to 16/16 subsets of the four records. On eight harder cases both rules scored 3/8. A single paraphrase hid one side of a dispute. These results concern the fictional viewer and its fixed parser.
+**Try a fictional investigation.** In the independent browser demo, choose **Conflict**. Maintenance cites a signal inspection and operations reports a crew change. Remove both reports. The departure log still shows a scheduled departure of 08:20 and an actual departure of 08:34. You can inspect the remaining citation and export the revised answer.
 
 **[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html) · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
+
+[**Compare two retrieval rules**](evaluation/README.md) · Following the departure’s links improved exact matches from 12/16 to 16/16 subsets of the four records. On eight harder cases both rules scored 3/8. A single paraphrase hid one side of a dispute. These results concern the fictional viewer and its fixed parser.
 
 [![Python tests](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/claim-evidence-tracer/actions/workflows/tests.yml)
 
