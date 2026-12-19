@@ -1,14 +1,10 @@
-# Claim Evidence Tracer · Checking citations when reports disagree
+# Claim Evidence Tracer
 
-<a name="claim-evidence-tracer"></a>
+**Can an investigator cite a report accurately and still draw the wrong conclusion?** Maintenance says a signal inspection delayed a train. Operations says a crew change did. Both statements about the reports can be true while the cause remains unresolved.
 
-**Two reports can disagree about the cause of a delay while the timetable remains clear.** In this fictional case, maintenance cites a signal inspection. Operations cites a crew change. An investigator needs to see both accounts and know which facts stand independently.
+At GeMorph, our AI reviewer sometimes introduced a new explanation while correcting a draft. I limited it to judging claims already in the answer. I built this independent Python viewer to show how a change in evidence affects each claim. It uses explicit rules and fictional records so you can inspect every decision offline.
 
-I built this offline Python viewer to trace each claim to its source passage and show how an answer changes when evidence disappears. It uses fixed retrieval rules and four fictional records.
-
-The design question came from my work at GeMorph. Our AI reviewer sometimes introduced a new explanation while correcting an answer. I restricted it to evaluating claims already in the draft. This public example isolates the citation problem from the team’s AI system.
-
-Choose **Conflict**, inspect the two passages and remove both reports. The log still shows Kestrel 17 leaving at 08:34 instead of 08:20. Export the revised answer to see which citation supports those 14 minutes.
+Choose **Conflict** in the viewer, inspect both cited passages and remove the reports. The log still shows Kestrel 17 leaving at 08:34 instead of 08:20. Export the revised answer and check which citation supports those 14 minutes.
 
 **[Try the evidence viewer](https://me-au.github.io/engineering-case-studies/evidence.html)** · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html) · [System design and evaluation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/evidence-review.md#from-question-to-checked-answer)
 
